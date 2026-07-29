@@ -1,0 +1,386 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 10px;
+    color: #334155;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* LOGIN */
+.auth-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.password-strength-bar {
+    height: 4px;
+    background: #e2e8f0;
+    margin-top: 6px;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+#strength-meter {
+    height: 100%;
+    width: 0%;
+    transition: all 0.3s ease;
+}
+
+.auth-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.auth-buttons button {
+    flex: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #0284c7;
+    color: white;
+    border: none;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #0284c7;
+    border: 2px solid #0284c7;
+}
+
+/* ESTRUTURA PRINCIPAL */
+.chat-container {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    height: 80vh;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* LISTA DE CONTATOS */
+.contacts-bar {
+    width: 35%;
+    border-right: 1px solid #f1f5f9;
+    background: #f8fafc;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.user-profile {
+    font-weight: bold;
+    color: #0f172a;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: #edf2f7;
+    padding: 8px 12px;
+    border-radius: 8px;
+    gap: 8px;
+}
+
+.search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+}
+
+.contacts-list {
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact-item {
+    padding: 12px;
+    background: #ffffff;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+
+.contact-item:hover {
+    background: #f0f9ff;
+    border-color: #bae6fd;
+}
+
+.contact-item.active {
+    background: #e0f2fe;
+    border-color: #0284c7;
+}
+
+.status-badge {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-badge.online {
+    background-color: #10b981;
+}
+
+.status-badge.offline {
+    background-color: #94a3b8;
+}
+
+.last-seen {
+    font-size: 0.72rem;
+    color: #64748b;
+}
+
+/* CHAT */
+.chat-main {
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 12px 20px;
+    border-bottom: 1px solid #f1f5f9;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status-subtitle {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+.icon-btn-call {
+    background: #f1f5f9;
+    border: none;
+    color: #0284c7;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-left: 5px;
+    font-size: 1rem;
+}
+
+.icon-btn-call:hover {
+    background: #e2e8f0;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #f8fafc;
+}
+
+.msg {
+    max-width: 70%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #ffffff;
+    align-self: flex-start;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.msg.my-msg {
+    align-self: flex-end;
+    background: #0284c7;
+    color: white;
+}
+
+.msg-img {
+    max-width: 100%;
+    border-radius: 8px;
+    margin-top: 5px;
+}
+
+.msg audio {
+    max-width: 200px;
+    margin-top: 5px;
+}
+
+/* INPUTS */
+.input-area {
+    padding: 15px;
+    border-top: 1px solid #f1f5f9;
+    position: relative;
+}
+
+.emoji-picker {
+    position: absolute;
+    top: -45px;
+    left: 15px;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.icon-btn:hover {
+    color: #0284c7;
+}
+
+.mic-btn.recording {
+    color: #ef4444;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+button#send-btn {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* MODAL DE VÍDEO WEBRTC */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.85);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-content {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 16px;
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.video-container {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+    justify-content: center;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    min-height: 200px;
+}
+
+video {
+    width: 50%;
+    background: #1e293b;
+    object-fit: cover;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-danger {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-success {
+    background: #10b981;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}

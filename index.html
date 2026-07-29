@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Fullstack PRO - Privado & Vídeo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="chat-app">
+
+        <!-- TELA DE AUTENTICAÇÃO -->
+        <div id="auth-screen" class="auth-card">
+            <h2>🔑 Acessar o Chat</h2>
+            <div class="input-field">
+                <input type="text" id="auth-username" placeholder="Seu Usuário..." />
+            </div>
+            <div class="input-field">
+                <input type="password" id="auth-password" placeholder="Sua Senha..." />
+                <div class="password-strength-bar">
+                    <div id="strength-meter"></div>
+                </div>
+                <small id="strength-text"></small>
+            </div>
+
+            <div class="auth-buttons">
+                <button id="btn-login" class="btn-primary">Entrar</button>
+                <button id="btn-register" class="btn-secondary">Cadastrar</button>
+            </div>
+        </div>
+
+        <!-- CONTAINER PRINCIPAL DO CHAT -->
+        <div id="chat-screen" class="chat-container hidden">
+
+            <!-- BARRA LATERAL (CONTATOS E STATUS ONLINE) -->
+            <div class="contacts-bar">
+                <div class="user-profile">
+                    <span id="current-user-display">👤 Usuário</span>
+                </div>
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-contact" placeholder="Buscar contatos..." />
+                </div>
+                <div id="contacts-list" class="contacts-list"></div>
+            </div>
+
+            <!-- ÁREA DO CHAT -->
+            <div class="chat-main">
+                <div class="chat-header">
+                    <div>
+                        <h3 id="chat-target-name">Selecione um contato</h3>
+                        <small id="chat-target-status" class="status-subtitle">Clique em alguém na lista ao lado</small>
+                    </div>
+
+                    <!-- BOTÕES DE CHAMADA DE VOZ E VÍDEO -->
+                    <div id="call-actions" class="call-actions hidden">
+                        <button id="btn-call-voice" class="icon-btn-call" title="Chamada de Voz"><i
+                                class="fa-solid fa-phone"></i></button>
+                        <button id="btn-call-video" class="icon-btn-call" title="Chamada de Vídeo"><i
+                                class="fa-solid fa-video"></i></button>
+                    </div>
+                </div>
+
+                <!-- BALÕES DAS MENSAGENS -->
+                <div id="chat-box" class="chat-box"></div>
+
+                <!-- CONTROLES DE ENTRADA -->
+                <div id="input-area" class="input-area hidden">
+                    <div id="emoji-picker" class="emoji-picker hidden">
+                        <span>😀</span><span>😂</span><span>😍</span><span>👍</span><span>🔥</span><span>🎉</span><span>❤️</span><span>🚀</span>
+                    </div>
+
+                    <div class="input-group">
+                        <button type="button" id="btn-emoji" class="icon-btn" title="Inserir Emoji"><i
+                                class="fa-regular fa-face-smile"></i></button>
+
+                        <label for="image-input" class="icon-btn" title="Enviar Imagem">
+                            <i class="fa-solid fa-paperclip"></i>
+                        </label>
+                        <input type="file" id="image-input" accept="image/*" class="hidden">
+
+                        <input type="text" id="message" placeholder="Digite sua mensagem privada..." />
+
+                        <button type="button" id="btn-record" class="icon-btn mic-btn" title="Gravar Áudio">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+
+                        <button id="send-btn"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL DE CHAMADA (RECEBENDO OU EM CURSO) -->
+    <div id="call-modal" class="modal hidden">
+        <div class="modal-content">
+            <h4 id="call-status">Processando chamada...</h4>
+            <div class="video-container">
+                <video id="local-video" autoplay playsinline muted></video>
+                <video id="remote-video" autoplay playsinline></video>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-answer" class="btn-success hidden"><i class="fa-solid fa-phone"></i> Atender</button>
+                <button id="btn-hangup" class="btn-danger"><i class="fa-solid fa-phone-slash"></i> Desconectar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FIREBASE SDKs (v8) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
